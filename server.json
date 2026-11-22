@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.lansary/company-intelligence",
+  "description": "Source-cited industrial company intelligence for agents. Free search, paid synthesis via x402.",
+  "version": "2.0.0",
+  "title": "Lansary Company Intelligence",
+  "websiteUrl": "https://lansary.com/agents/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.lansary.com"
+    }
+  ]
+}
