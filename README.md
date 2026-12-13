@@ -24,6 +24,9 @@ Prefer a page? Get a key at [lansary.com/agents](https://lansary.com/agents/). U
 | [`sheets/`](sheets/) | Google Sheets custom functions: `=LANSARY_STATUS()`, `=LANSARY_EVENTS()`, `=LANSARY_DOSSIER()`, `=LANSARY_SEARCH()` | 60 seconds |
 | [`clay/`](clay/) | Clay HTTP API enrichment blueprint (status, screen, snapshot, events) | 5 minutes |
 | [`n8n/`](n8n/) | n8n workflow: daily supplier watch over UK/EU/US company events | 5 minutes |
+| [`n8n/`](n8n/) | n8n workflow: company enrichment, names in, 20-dimension profiles out | 5 minutes |
+| [`apify/`](apify/) | Lansary Actors on Apify: call from Clay, n8n, Make or Zapier, pay per result | 2 minutes |
+| [`verticals/`](verticals/) | Quickstarts for all 7 Lansary sites (defence, aerospace, nuclear, rail, space, construction and all sectors) | 60 seconds |
 | [`python/`](python/) | Bulk CSV enricher (standard library only) | 2 minutes |
 | [`data/`](data/) | Free sample: 30 aerospace, defence, nuclear, rail, space and construction companies with ready-to-call references, plus live counts for all 29 verticals | now |
 | [`mcp/`](mcp/) | MCP client configs (Claude, Cursor, VS Code and others) | 30 seconds |

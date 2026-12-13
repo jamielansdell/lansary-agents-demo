@@ -1,0 +1,253 @@
+{
+  "name": "Lansary: company enrichment (20-dimension profiles)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "companies",
+              "value": "Rolls-Royce Holdings, Balfour Beatty, Babcock International, 01003142",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Company list",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const list = String($input.first().json.companies || '').split(',').map(s => s.trim()).filter(Boolean);\nreturn list.map(company => ({ json: { company } }));"
+      },
+      "name": "One item per company",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://mcp.lansary.com/agent/v1/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json.company }}"
+            },
+            {
+              "name": "limit",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Lansary search (free)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f1",
+              "leftValue": "={{ ($json.results || []).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Matched?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://mcp.lansary.com/agent/v1/company/ref/' + $json.results[0].reference_token + '/snapshot' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LANSARY_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Lansary company snapshot ($0.025)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "o1",
+              "name": "company_name",
+              "value": "={{ $('Matched?').item.json.results[0].company_name }}",
+              "type": "string"
+            },
+            {
+              "id": "o2",
+              "name": "reference_token",
+              "value": "={{ $('Matched?').item.json.results[0].reference_token }}",
+              "type": "string"
+            },
+            {
+              "id": "o3",
+              "name": "entity_ref",
+              "value": "={{ $json.entity_ref }}",
+              "type": "string"
+            },
+            {
+              "id": "o4",
+              "name": "company_synthesis",
+              "value": "={{ $json.company_synthesis }}",
+              "type": "object"
+            },
+            {
+              "id": "o5",
+              "name": "relationship_graph",
+              "value": "={{ $json.relationship_graph }}",
+              "type": "object"
+            },
+            {
+              "id": "o6",
+              "name": "procurement_award_demand",
+              "value": "={{ $json.procurement_award_demand }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Enriched record",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Company list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company list": {
+      "main": [
+        [
+          {
+            "node": "One item per company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per company": {
+      "main": [
+        [
+          {
+            "node": "Lansary search (free)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lansary search (free)": {
+      "main": [
+        [
+          {
+            "node": "Matched?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Matched?": {
+      "main": [
+        [
+          {
+            "node": "Lansary company snapshot ($0.025)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lansary company snapshot ($0.025)": {
+      "main": [
+        [
+          {
+            "node": "Enriched record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
