@@ -5,7 +5,7 @@
 
 Refresh both from the live API (free, no key): `python3 refresh_sample.py`
 
-Enrich the sample (30 status checks = 30 credits = $0.75, inside the 100 free monthly credits):
+Enrich the sample (30 status checks = 30 credits = $0.06 after the 15 free monthly credits; US$1 buys 500):
 
 ```bash
 export LANSARY_API_KEY=lsk_live_...

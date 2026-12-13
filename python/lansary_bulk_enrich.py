@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """Bulk-enrich a CSV of companies with Lansary. Standard library only.
 
-  export LANSARY_API_KEY=lsk_live_...      # free: https://lansary.com/agents/ (100 credits a month)
+  export LANSARY_API_KEY=lsk_live_...      # free: https://lansary.com/agents/ (15 free credits a month)
   python3 lansary_bulk_enrich.py ../data/sample-industrial-verticals.csv out.csv --call status
 
 Input columns used: company_number (UK), reference_token or entity_ref (any country), or company_name (resolved free via search).
---call status    Supplier Status Check, 1 credit ($0.025)   [needs a UK company number or reference]
---call screen    Compliance and conduct screen, 2 credits ($0.05)
---call snapshot  Company Snapshot, 1 credit ($0.025)
---call dossier   Full dossier, 20 credits ($0.50)
+--call status    Supplier Status Check, 1 credit ($0.002)   [needs a UK company number or reference]
+--call screen    Compliance and conduct screen, 2 credits ($0.004)
+--call snapshot  Company Snapshot, 10 credits ($0.02)
+--call dossier   Full dossier, 10 credits ($0.02)
 --dry-run        resolve and price the file without spending credits
 Unknown companies return 404 and are not charged. On 402 the script stops and prints your top-up link (from US$1).
 """
 import argparse, base64, csv, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://mcp.lansary.com"
-COST = {"status": 1, "screen": 2, "snapshot": 1, "dossier": 20}
+COST = {"status": 1, "screen": 2, "snapshot": 10, "dossier": 10}
 
 def get(path, key=None):
     req = urllib.request.Request(API + path, headers={"Accept": "application/json", "User-Agent": "lansary-bulk-enrich/1.0"})
@@ -85,7 +85,7 @@ def main():
     fields = list(dict.fromkeys(k for r in out for k in r))
     with open(a.output, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(out)
-    print("Wrote %d rows to %s; about %d credits ($%.3f)." % (len(out), a.output, spent, spent * 0.025))
+    print("Wrote %d rows to %s; about %d credits ($%.3f)." % (len(out), a.output, spent, spent * 0.002))
 
 if __name__ == "__main__":
     main()

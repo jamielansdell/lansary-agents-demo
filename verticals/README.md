@@ -2,7 +2,7 @@
 
 Every Lansary site runs on the same company intelligence estate: **328,000+ companies**, 6.5 million cited claims and 6.8 million evidence links, synthesised across **20 dimensions**: ownership, financials, assets, liabilities, capabilities, certifications, employees, hiring, business won, growth objectives, partners, customers, suppliers, shipping routes, pain points, commercial opportunities, market context, regulatory context, trade context and relationships. The specialist sites add sector depth on top.
 
-One key works everywhere: **100 free credits every month, then US$1 for 40 credits by card**. Snapshot $0.025 · section $0.05 · full dossier $0.50. Search is free.
+One key works everywhere: **15 free credits every month, then US$1 for 500 credits by card**. Lookup $0.002 · section $0.002 · enrichment by domain $0.005 · verification $0.01 · snapshot or dossier $0.025. Search is free.
 
 ```bash
 curl -X POST https://mcp.lansary.com/agent/v1/keys -H "Content-Type: application/json" -d '{"email":"you@company.com"}'
@@ -23,9 +23,9 @@ export LANSARY_API_KEY=lsk_live_...
 
 ```bash
 REF=$(curl -s "https://mcp.lansary.com/agent/v1/search?q=Balfour%20Beatty&limit=1" | python3 -c "import sys,json;print(json.load(sys.stdin)['results'][0]['reference_token'])")
-curl -H "Authorization: Bearer $LANSARY_API_KEY" "https://mcp.lansary.com/agent/v1/company/ref/$REF/snapshot"                       # $0.025
-curl -H "Authorization: Bearer $LANSARY_API_KEY" "https://mcp.lansary.com/agent/v1/company/ref/$REF/section-financials"             # $0.05
-curl -H "Authorization: Bearer $LANSARY_API_KEY" "https://mcp.lansary.com/agent/v1/company/ref/$REF/dossier"                        # $0.50
+curl -H "Authorization: Bearer $LANSARY_API_KEY" "https://mcp.lansary.com/agent/v1/company/ref/$REF/snapshot"                       # 10 credits / $0.025
+curl -H "Authorization: Bearer $LANSARY_API_KEY" "https://mcp.lansary.com/agent/v1/company/ref/$REF/section-financials"             # 1 credit / $0.002
+curl -H "Authorization: Bearer $LANSARY_API_KEY" "https://mcp.lansary.com/agent/v1/company/ref/$REF/dossier"                        # 10 credits / $0.025
 ```
 
 Sections: financials, contracts, customers, suppliers, connections, capabilities, market, regulation. Sector codes: aerospace, defence, nuclear, rail, space, construction, energy, environment-water, maritime, telecoms, digital-technology, healthcare and 16 more (see `/agent/v1/market/sectors`).

@@ -1,15 +1,15 @@
 /**
  * Lansary for Google Sheets. Extensions > Apps Script > paste this file > Save.
  * Then add your key: Extensions > Apps Script > Project Settings > Script properties > LANSARY_API_KEY = your key.
- * Get a key (100 free credits a month): https://lansary.com/agents/ or
+ * Get a key (15 free credits a month): https://lansary.com/agents/ or
  *   curl -X POST https://mcp.lansary.com/agent/v1/keys -H "Content-Type: application/json" -d '{"email":"you@company.com"}'
  *
  * Functions (results are cached for 6 hours so recalculation does not spend credits twice):
  *   =LANSARY_SEARCH("BAE Systems")            free: name, entity_ref, reference_token, company number
- *   =LANSARY_STATUS("01003142")               1 credit ($0.025): UK supplier status check by company number
- *   =LANSARY_SCREEN("01003142")               2 credits ($0.05): compliance and conduct screen
- *   =LANSARY_EVENTS("01003142,00065805")      1 credit when something is new, free when nothing is: company events
- *   =LANSARY_DOSSIER("co:01003142")           20 credits ($0.50): full company dossier summary by entity_ref or reference_token
+ *   =LANSARY_STATUS("01003142")               1 credit: UK supplier status check by company number
+ *   =LANSARY_SCREEN("01003142")               2 credits: compliance and conduct screen
+ *   =LANSARY_EVENTS("01003142,00065805")      2 credits when something is new, free when nothing is: company events
+ *   =LANSARY_DOSSIER("co:01003142")           10 credits: full company dossier summary by entity_ref or reference_token
  *   =LANSARY_SECTORS()                        free: live tender and award-winner counts for the 29 verticals
  *   =LANSARY_BALANCE()                        free: credits left on your key
  */
@@ -84,7 +84,7 @@ function LANSARY_EVENTS(companies, sinceIsoDate) {
   return [keys].concat(items.map(function (it) { return keys.map(function (k) { return it[k]; }); }));
 }
 
-/** Full company dossier summary by entity_ref (co:01003142, sec:BA.LSE) or reference_token (20 credits). @customfunction */
+/** Full company dossier summary by entity_ref (co:01003142, sec:BA.LSE) or reference_token (10 credits). @customfunction */
 function LANSARY_DOSSIER(ref) {
   ref = String(ref).trim();
   var token = /:/.test(ref) ? Utilities.base64EncodeWebSafe(ref).replace(/=+$/, '') : ref;
