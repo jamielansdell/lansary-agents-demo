@@ -1,64 +1,66 @@
-# Lansary Company Intelligence — agent examples
+# Lansary Company Intelligence API: quickstarts for 29 verticals
 
-Source-cited company intelligence for agents and applications. Free company search and estate coverage; paid records settle per call in USDC on Base with x402, or with workspace credits.
+Source-cited company intelligence for spreadsheets, enrichment tools, scripts and agents. Global company dossiers, UK/EU/US company events, sanctions and debarment screening (UK, OFAC SDN, EU, UN, World Bank), public contracts and buyers, and listed-company exposure, across **29 verticals** from aerospace and defence to healthcare, energy and telecoms.
 
-- Website and docs: https://lansary.com/agents/
-- MCP server (Streamable HTTP, no sign-in): `https://mcp.lansary.com/mcp`
-- REST API: `https://mcp.lansary.com/agent/v1` (OpenAPI: `/agent/v1/openapi.json`)
-- x402 discovery: https://mcp.lansary.com/.well-known/x402 (the live 402 challenge is authoritative)
-- llms.txt: https://lansary.com/llms.txt
-
-## Quick start: MCP
-
-```json
-{
-  "mcpServers": {
-    "lansary": { "url": "https://mcp.lansary.com/mcp" }
-  }
-}
-```
-
-29 tools: free search, graph search, coverage and briefs; paid company records, depth sections, market intelligence and supplier assurance.
-
-## Quick start: REST
+**Get a key in one call. 100 free credits every month. US$1 buys 40 more by card.** Calls that find nothing are free.
 
 ```bash
-# Free search, then use the reference_token from a result
-curl "https://mcp.lansary.com/agent/v1/search?q=BAE%20Systems&limit=3"
-curl "https://mcp.lansary.com/agent/v1/coverage"
+curl -X POST https://mcp.lansary.com/agent/v1/keys \
+  -H "Content-Type: application/json" -d '{"email":"you@company.com"}'
+# -> {"api_key":"lsk_live_...", "balance_credits":100, "top_up":{"url":"...","from_usd":1}, ...}
 
-# Paid route: without payment you get HTTP 402 and a PAYMENT-REQUIRED header
-curl -i "https://mcp.lansary.com/agent/v1/company/ref/{reference_token}/snapshot"
+curl -H "Authorization: Bearer $LANSARY_API_KEY" \
+  "https://mcp.lansary.com/agent/v1/assurance/status-check?company_number=01003142"
 ```
 
-Each client IP gets 3 free dossier or specialist calls per UTC day. After that, paid routes return an x402 v2 challenge: exact scheme, USDC on Base mainnet (`eip155:8453`), facilitated by Coinbase CDP, paid to `0xf9c94a4e979E6E2644BDfB10c2B1A74709B0c684`. Unknown companies are never charged.
+Prefer a page? Get a key at [lansary.com/agents](https://lansary.com/agents/). Using Claude? [Add Lansary from the connector directory](https://claude.ai/directory/connectors/lansary).
 
-## x402 prices (USD, per call)
+## What's in this repo
 
-| Route (under `/agent/v1/company/ref/{reference_token}/`) | Price |
-|---|---|
-| `snapshot` | $0.20 |
-| `synthesis`, `claims`, `raw-evidence`, `relationships` | $0.50 |
-| `contracts`, `supply-chain`, `officers`, `filing-status` | $0.75 |
-| `depth`, `section-market`, `section-regulation` | $1.00 |
-| `section-capabilities` | $1.25 |
-| `section-connections` | $1.50 |
-| `section-contracts`, `section-customers`, `section-suppliers` | $2.00 |
-| `section-financials` | $2.50 |
-| `dossier` | $6.00 |
-| `unlock` (30-day entity entitlement) | $8.00 |
-| `dossier-plus` (dossier plus every released depth section) | $10.00 |
+| Folder | For | Time to first result |
+|---|---|---|
+| [`sheets/`](sheets/) | Google Sheets custom functions: `=LANSARY_STATUS()`, `=LANSARY_EVENTS()`, `=LANSARY_DOSSIER()`, `=LANSARY_SEARCH()` | 60 seconds |
+| [`clay/`](clay/) | Clay HTTP API enrichment blueprint (status, screen, snapshot, events) | 5 minutes |
+| [`n8n/`](n8n/) | n8n workflow: daily supplier watch over UK/EU/US company events | 5 minutes |
+| [`python/`](python/) | Bulk CSV enricher (standard library only) | 2 minutes |
+| [`data/`](data/) | Free sample: 30 aerospace, defence, nuclear, rail, space and construction companies with ready-to-call references, plus live counts for all 29 verticals | now |
+| [`mcp/`](mcp/) | MCP client configs (Claude, Cursor, VS Code and others) | 30 seconds |
 
-Market intelligence (`/agent/v1/market/...`): company-exposure $0.50, sector-exposure $0.75, rns-events $0.50, tender-award-feed $0.50, award-winners $2.00. Supplier assurance (`/agent/v1/assurance/...`): check $2.00, lite $0.75, compliance-screen $0.50.
+## Prices with a key (1 credit = US$0.025)
 
-## Python example
+| Call | Credits | USD |
+|---|---|---|
+| Supplier Status Check (filing position, sanctions and debarment match, conduct flags, contract awards) | 1 | $0.025 |
+| Company Snapshot | 1 | $0.025 |
+| Company events since your last call (UK/EU/US) | 1 | $0.025 |
+| New UK tenders since your last call | 1 | $0.025 |
+| Compliance and conduct screen | 2 | $0.05 |
+| Company sections and market calls | 2 | $0.05 |
+| Award-winner lead list | 4 | $0.10 |
+| Assurance check | 10 | $0.25 |
+| Full company dossier | 20 | $0.50 |
 
-See `lansary_x402_client.py`. It shows the free calls and how the 402 challenge arrives; use an x402 client library to sign and pay.
+Search, coverage and sector counts are free. Unknown companies, invalid input and polls that find nothing new are never charged. The live list is at `GET https://mcp.lansary.com/agent/v1/keys`. Agents without a card can also pay per call in USDC on Base via x402 (`/.well-known/x402`).
 
-## Independence
+## MCP
 
-Lansary holds no position in covered organisations. Every finding is source-cited and dated. See [The Lansary Standard](https://lansary.com/standard/).
+```json
+{ "mcpServers": { "lansary": { "url": "https://mcp.lansary.com/mcp" } } }
+```
 
-## License
+Streamable HTTP. Free tools work with no sign-in. Paid tools accept a Lansary API key (`Authorization: Bearer <key>`, or `api_key` on the tool call) or a Lansary account through the standard MCP OAuth flow (`/.well-known/oauth-authorization-server`, dynamic client registration). The `lansary_get_api_key` tool issues a key inside the conversation.
 
-MIT for the demo code. The data remains Lansary's.
+## The 29 verticals
+
+Aerospace · Agriculture & food · Automotive · Chemicals & materials · Construction · Consulting & professional services · Culture, media & sport · Defence · Digital technology · Education · Energy · Environment & water · Financial services · Government & public sector · Healthcare · Hospitality & facilities · Logistics · Manufacturing & industrials · Maritime · Mining & extractives · Mobility · Nuclear · Rail · Real estate · Retail & consumer · Space · Telecoms · Multi-sector · Other
+
+Live open-tender and award-winner counts per vertical: `GET https://mcp.lansary.com/agent/v1/market/sectors` (free), snapshot in [`data/sectors.csv`](data/sectors.csv).
+
+## Links
+
+- API reference: https://mcp.lansary.com/agent/v1/docs (OpenAPI: `/agent/v1/openapi.json`)
+- Website: https://lansary.com/agents/
+- llms.txt: https://mcp.lansary.com/llms.txt
+- The Lansary Standard: https://lansary.com/standard/
+
+Lansary holds no position in covered organisations. Every finding is source-cited and dated.

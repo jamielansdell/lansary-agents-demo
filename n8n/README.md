@@ -1,0 +1,5 @@
+# n8n: daily supplier watch
+
+Import [`lansary-supplier-watch.json`](lansary-supplier-watch.json) (Workflows → Import from file). Set an environment variable `LANSARY_API_KEY` (or replace the header with an n8n credential), and edit the `companies` list in the first node (comma-separated Companies House numbers). Optional filters: `region` (uk, eu, us), `sector` (any of the 29 verticals), `kinds`.
+
+Each morning it asks for company events since the last run and passes each new event on (add Slack, email or a sheet after the last node). A poll that finds nothing new is free; otherwise $0.025 per poll.

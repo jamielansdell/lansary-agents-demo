@@ -1,0 +1,158 @@
+{
+  "name": "Lansary: daily supplier watch (UK/EU/US company events)",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "companies",
+              "value": "01003142,04402220,00065805",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "region",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "c3",
+              "name": "sector",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Watch list",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "name": "Every day 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://mcp.lansary.com/agent/v1/market/company-events",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "companies",
+              "value": "={{ $json.companies }}"
+            },
+            {
+              "name": "region",
+              "value": "={{ $json.region }}"
+            },
+            {
+              "name": "sector",
+              "value": "={{ $json.sector }}"
+            },
+            {
+              "name": "limit",
+              "value": "100"
+            },
+            {
+              "name": "cursor",
+              "value": "={{ $getWorkflowStaticData('global').cursor || '' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LANSARY_API_KEY }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ 'n8n-' + $now.toFormat('yyyyLLdd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Lansary company events",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d=$input.first().json; const s=$getWorkflowStaticData('global'); if(d.next_cursor) s.cursor=d.next_cursor; return (d.items||[]).map(i=>({json:i}));"
+      },
+      "name": "Keep cursor, one item per event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every day 07:00": {
+      "main": [
+        [
+          {
+            "node": "Watch list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Watch list": {
+      "main": [
+        [
+          {
+            "node": "Lansary company events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lansary company events": {
+      "main": [
+        [
+          {
+            "node": "Keep cursor, one item per event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

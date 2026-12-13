@@ -1,0 +1,31 @@
+vertical,query,company_name,entity_ref,reference_token,company_number,countries,source_as_of
+aerospace,Rolls-Royce,Rolls-Royce Plc,co:01003142,Y286MDEwMDMxNDI,01003142,,2026-08-12
+aerospace,GKN Aerospace,GKN AEROSPACE SERVICES LIMITED,co:00355922,Y286MDAzNTU5MjI,00355922,,2026-08-06
+aerospace,Spirit AeroSystems,Spirit AeroSystems Holdings,sec:SPR.US,c2VjOlNQUi5VUw,,US,2026-08-06
+aerospace,Senior plc,Senior plc,sec:SNR.LSE,c2VjOlNOUi5MU0U,,GB,2026-08-06
+aerospace,Marshall of Cambridge,Marshall of Cambridge Aerospace Ltd,co:00245740,Y286MDAyNDU3NDA,00245740,GB,2026-08-06
+defence,BAE Systems,BAE Systems,sec:BA.LSE,c2VjOkJBLkxTRQ,,GB,2026-08-06
+defence,Babcock International,BABCOCK INTERNATIONAL LIMITED,co:00065805,Y286MDAwNjU4MDU,00065805,,2026-08-06
+defence,QinetiQ,QinetiQ Ltd,sec:QQ.LSE,c2VjOlFRLkxTRQ,,GB,2026-08-06
+defence,Chemring,Chemring Group plc,sec:CHG.LSE,c2VjOkNIRy5MU0U,,GB,2026-08-06
+defence,Thales UK,Thales UK Limited,co:00868273,Y286MDA4NjgyNzM,00868273,GB,2026-08-12
+nuclear,EDF Energy,EDF Energy,co:02366852,Y286MDIzNjY4NTI,02366852,GB,2026-08-06
+nuclear,Cavendish Nuclear,CAVENDISH NUCLEAR LIMITED,co:03975999,Y286MDM5NzU5OTk,03975999,GB,2026-08-06
+nuclear,Urenco,Urenco Limited,co:01022786,Y286MDEwMjI3ODY,01022786,,2026-08-06
+nuclear,Westinghouse Electric,Westinghouse Electric Uk Holdings Limited,co:02458109,Y286MDI0NTgxMDk,02458109,,2026-08-06
+nuclear,Sellafield,Sellafield Limited,co:01002607,Y286MDEwMDI2MDc,01002607,,2026-08-01
+rail,Network Rail,Network Rail,co:04402220,Y286MDQ0MDIyMjA,04402220,GB,2026-08-06
+rail,Siemens Mobility,Siemens Mobility Limited,co:00016033,Y286MDAwMTYwMzM,00016033,GB,2026-08-06
+rail,Alstom,Alstom SA,sec:ALO.PA,c2VjOkFMTy5QQQ,,FR,2026-08-06
+rail,Hitachi Rail,HITACHI RAIL LIMITED,co:05598549,Y286MDU1OTg1NDk,05598549,,2026-08-06
+rail,Costain,COSTAIN LIMITED,co:00610201,Y286MDA2MTAyMDE,00610201,GB,2026-08-06
+space,Surrey Satellite Technology,Surrey Satellite Technology Limited,co:01916260,Y286MDE5MTYyNjA,01916260,GB,2026-08-06
+space,OneWeb,ONEWEB COMMUNICATIONS LIMITED,co:10110107,Y286MTAxMTAxMDc,10110107,,2026-08-06
+space,Inmarsat,INMARSAT GLOBAL LIMITED,co:03675885,Y286MDM2NzU4ODU,03675885,,2026-08-06
+space,Reaction Engines,REACTION ENGINES LIMITED,co:02413577,Y286MDI0MTM1Nzc,02413577,GB,2026-08-05
+space,Astroscale,ASTROSCALE LTD,co:10689249,Y286MTA2ODkyNDk,10689249,,2026-08-06
+construction,Balfour Beatty,Balfour Beatty,sec:BBY.LSE,c2VjOkJCWS5MU0U,,GB,2026-08-06
+construction,Kier Group,Kier Group plc,sec:KIE.LSE,c2VjOktJRS5MU0U,,GB,2026-08-06
+construction,Morgan Sindall,Morgan Sindall,sec:MGNS.US,c2VjOk1HTlMuVVM,,US,2026-08-06
+construction,Galliford Try,GALLIFORD TRY LIMITED,co:00836539,Y286MDA4MzY1Mzk,00836539,GB,2026-08-06
+construction,Laing O'Rourke,LAING O'ROURKE PLC,co:04222545,Y286MDQyMjI1NDU,04222545,,2026-08-06

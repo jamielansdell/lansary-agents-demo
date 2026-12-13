@@ -4,7 +4,7 @@ Minimal Lansary REST client with x402 payment handling.
 Requires: requests, eth-account (or similar for signing), and a funded Base wallet with USDC.
 
 This is a demo. In production use official x402 client libraries or CDP tools.
-Free endpoints are exercised here; the paid flow stops at the 402 challenge.
+Free endpoints are exercised here; the paid flow stops at the 402 challenge. For card payment use an API key instead (see ../README.md).
 """
 
 import requests
