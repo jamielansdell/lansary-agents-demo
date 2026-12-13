@@ -2,7 +2,7 @@
 
 [![jamielansdell/lansary-agents-demo MCP server](https://glama.ai/mcp/servers/jamielansdell/lansary-agents-demo/badges/score.svg)](https://glama.ai/mcp/servers/jamielansdell/lansary-agents-demo)
 
-Source-cited company intelligence for spreadsheets, enrichment tools, scripts and agents. Global company dossiers, UK/EU/US company events, sanctions and debarment screening (UK, OFAC SDN, EU, UN, World Bank), public contracts and buyers, and listed-company exposure, across **29 verticals** from aerospace and defence to healthcare, energy and telecoms.
+Company intelligence for spreadsheets, enrichment tools, scripts and agents: **328,000+ companies** across **29 sectors**, each synthesised across **20 dimensions** (ownership, financials, assets, liabilities, capabilities, certifications, employees, hiring, business won, growth objectives, partners, customers, suppliers, shipping routes, pain points, commercial opportunities, market context, regulatory context, trade context and relationships), backed by 6.5 million cited claims and 6.8 million evidence links. Free company search; paid snapshots, sections and dossiers, plus company events (UK/EU/US), sanctions and debarment screening, public contracts and listed-company exposure. One estate behind seven sites: lansary.com, lansarydefence.com, lansaryaerospace.com, lansarynuclear.com, lansaryrail.com, lansaryspace.com and lansaryconstruction.com.
 
 **Get a key in one call. 100 free credits every month. US$1 buys 40 more by card.** Calls that find nothing are free.
 
@@ -11,8 +11,9 @@ curl -X POST https://mcp.lansary.com/agent/v1/keys \
   -H "Content-Type: application/json" -d '{"email":"you@company.com"}'
 # -> {"api_key":"lsk_live_...", "balance_credits":100, "top_up":{"url":"...","from_usd":1}, ...}
 
+curl "https://mcp.lansary.com/agent/v1/search?q=Rolls-Royce%20Holdings&limit=1"   # free: returns reference_token
 curl -H "Authorization: Bearer $LANSARY_API_KEY" \
-  "https://mcp.lansary.com/agent/v1/assurance/status-check?company_number=01003142"
+  "https://mcp.lansary.com/agent/v1/company/ref/<reference_token>/snapshot"       # $0.025, 20-dimension synthesis
 ```
 
 Prefer a page? Get a key at [lansary.com/agents](https://lansary.com/agents/). Using Claude? [Add Lansary from the connector directory](https://claude.ai/directory/connectors/lansary).

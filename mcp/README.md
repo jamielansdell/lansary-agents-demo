@@ -1,5 +1,7 @@
 # Connect Lansary over MCP
 
+Company intelligence across 29 sectors: 328,000+ companies, each synthesised across 20 dimensions, from one server shared by lansary.com and the defence, aerospace, nuclear, rail, space and construction sites. Free search; 100 free credits a month; US$1 for 40 credits; snapshot $0.025, section $0.05, dossier $0.50.
+
 Server: `https://mcp.lansary.com/mcp` (Streamable HTTP). Free tools need no sign-in; paid tools take a Lansary API key or a Lansary account through MCP OAuth (discovery at `https://mcp.lansary.com/.well-known/oauth-authorization-server`, dynamic client registration supported).
 
 **Claude**: add Lansary from the connector directory: https://claude.ai/directory/connectors/lansary , or Settings → Connectors → Add custom connector → `https://mcp.lansary.com/mcp`.
