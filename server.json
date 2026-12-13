@@ -1,10 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.lansary/company-intelligence",
-  "description": "Source-cited company intelligence: free search over MCP, paid dossiers via x402 USDC or credits.",
+  "description": "Source-cited company intelligence, 29 verticals. Free search; instant API key with 100 free credits.",
   "version": "2.3.0",
   "title": "Lansary Company Intelligence",
   "websiteUrl": "https://lansary.com/agents/",
+  "icons": [
+    {
+      "src": "https://mcp.lansary.com/assets/lansary-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
