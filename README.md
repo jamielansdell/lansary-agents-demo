@@ -1,5 +1,7 @@
 # Lansary Company Intelligence API: quickstarts for 29 verticals
 
+[![jamielansdell/lansary-agents-demo MCP server](https://glama.ai/mcp/servers/jamielansdell/lansary-agents-demo/badges/score.svg)](https://glama.ai/mcp/servers/jamielansdell/lansary-agents-demo)
+
 Source-cited company intelligence for spreadsheets, enrichment tools, scripts and agents. Global company dossiers, UK/EU/US company events, sanctions and debarment screening (UK, OFAC SDN, EU, UN, World Bank), public contracts and buyers, and listed-company exposure, across **29 verticals** from aerospace and defence to healthcare, energy and telecoms.
 
 **Get a key in one call. 100 free credits every month. US$1 buys 40 more by card.** Calls that find nothing are free.
