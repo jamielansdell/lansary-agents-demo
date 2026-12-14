@@ -50,7 +50,7 @@ Every API key gets **15 free credits a month**; then **US$1 buys 500 credits** (
 | Company Snapshot, dossier, Unlock, synthesis, depth, full assurance check, Financial Health Check (`/agent/v1/financials/health`) | 10 | $0.025 |
 | Dossier Plus | 20 | $0.05 |
 
-Search, coverage and sector counts are free. Unknown companies, invalid input and polls that find nothing new are never charged. Live lists: `GET https://mcp.lansary.com/agent/v1/keys`, `https://mcp.lansary.com/.well-known/x402` (41 paid routes) and the OpenAPI spec (68 paths, [3.1](https://mcp.lansary.com/agent/v1/openapi.json) and [3.0.3](https://mcp.lansary.com/agent/v1/openapi-3.0.json)). The MCP server exposes 54 tools.
+Search, coverage and sector counts are free. Unknown companies, invalid input and polls that find nothing new are never charged. Live lists: `GET https://mcp.lansary.com/agent/v1/keys`, `https://mcp.lansary.com/.well-known/x402` (49 paid routes) and the OpenAPI spec (76 paths, [3.1](https://mcp.lansary.com/agent/v1/openapi.json) and [3.0.3](https://mcp.lansary.com/agent/v1/openapi-3.0.json)). The MCP server exposes 56 tools.
 
 ## MCP
 
@@ -58,7 +58,7 @@ Search, coverage and sector counts are free. Unknown companies, invalid input an
 { "mcpServers": { "lansary": { "url": "https://mcp.lansary.com/mcp" } } }
 ```
 
-Streamable HTTP, 54 tools. Free tools work with no sign-in. Paid tools accept a Lansary API key (`Authorization: Bearer <key>`, or `api_key` on the tool call) or a Lansary account through the standard MCP OAuth flow (`/.well-known/oauth-authorization-server`, dynamic client registration). The `lansary_get_api_key` tool issues a key inside the conversation.
+Streamable HTTP, 56 tools. Free tools work with no sign-in. Paid tools accept a Lansary API key (`Authorization: Bearer <key>`, or `api_key` on the tool call) or a Lansary account through the standard MCP OAuth flow (`/.well-known/oauth-authorization-server`, dynamic client registration). The `lansary_get_api_key` tool issues a key inside the conversation.
 
 ## The 29 verticals
 
